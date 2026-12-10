@@ -29,37 +29,37 @@ function createItem(item) {
 	const editButton = clone.querySelector(".to-do__item-button_type_edit");
 
 	textElement.textContent = item;
-	deleteButton.addEventListener("click", (event) => {
+	deleteButton.addEventListener("click", () => {
 		clone.remove();
 		items = getTasksFromDOM();
 		saveTasks(items);
-	})
-	duplicateButton.addEventListener("click", (event) => {
+	});
+	duplicateButton.addEventListener("click", () => {
 		const itemName = textElement.textContent;
-		const copy = createItem(itemName);
-		listElement.prepend(copy);
+		const newItem = createItem(itemName);
+		listElement.prepend(newItem);
 		items = getTasksFromDOM();
 		saveTasks(items);
-	})
-	editButton.addEventListener("click", (event) => {
+	});
+	editButton.addEventListener("click", () => {
 		textElement.setAttribute("contenteditable", "true");
 		textElement.focus();
-	})
-	textElement.addEventListener("blur", (event) => {
-		textElement.removeAttribute("contenteditable", "false");
+	});
+	textElement.addEventListener("blur", () => {
+		textElement.setAttribute("contenteditable", "false");
 		items = getTasksFromDOM();
 		saveTasks(items);
-	})
+	});
 	return clone;
 }
 
 function getTasksFromDOM() {
+	const itemsNamesElements = document.querySelectorAll(".to-do__item-text");
 	const tasks = [];
-	listElement.querySelectorAll(".to-do__item").forEach(item => {
-		tasks.push(item.querySelector(".to-do__item-text").textContent);
+	itemsNamesElements.forEach((itemNameElement) => {
+		tasks.push(itemNameElement.textContent);
 	});
 	return tasks;
-
 }
 
 function saveTasks(tasks) {
@@ -82,5 +82,5 @@ formElement.addEventListener("submit", (event) => {
 items = loadTasks();
 items.forEach((item) => {
 	const itemElement = createItem(item);
-	listElement.appendChild(itemElement);
+	listElement.append(itemElement);
 });
